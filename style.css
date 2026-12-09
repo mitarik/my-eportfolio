@@ -769,3 +769,33 @@ footer {
     padding: 0 18px;
   }
 }
+
+/* COMPACT SECTION LAYOUT */
+
+.section-intro {
+  max-width: 750px;
+  margin: 0 auto 25px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+#career .card {
+  max-width: 920px;
+  margin: 20px auto;
+  text-align: left;
+}
+
+#career .card p {
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+#career .card h3 {
+  margin-bottom: 10px;
+}
+
+#career .card ul {
+  padding-left: 22px;
+  line-height: 1.8;
+}
+
