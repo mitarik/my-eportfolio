@@ -658,44 +658,13 @@ window.addEventListener("click", function(event) {
 });
 
   
-/* SCROLL REVEAL */
-
-const revealElements = document.querySelectorAll(
-  ".card, .hero-content, .hero-image, .section-label, section h2"
-);
-
-revealElements.forEach(element => {
-  element.classList.add("reveal");
-});
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("active");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.15
-});
-
-revealElements.forEach(element => {
-  revealObserver.observe(element);
-});
-
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
   const elements = document.querySelectorAll(
-    ".card, .hero-content, .hero-image"
+    ".card, .hero-content, .hero-image, .section-label, section h2"
   );
-
-  elements.forEach(function (element, index) {
-    element.classList.add("reveal");
-
-    element.style.transitionDelay = (index % 4) * 0.12 + "s";
-  });
 
   const observer = new IntersectionObserver(function (entries) {
 
@@ -712,12 +681,21 @@ document.addEventListener("DOMContentLoaded", function () {
     threshold: 0.1
   });
 
-  elements.forEach(function (element) {
+  elements.forEach(function (element, index) {
+
+    element.classList.add("reveal");
+    element.style.transitionDelay = (index % 3) * 0.15 + "s";
+
     observer.observe(element);
+
   });
 
 });
 </script>
+
+</body>
+</html>
+
    
 
 </body>
