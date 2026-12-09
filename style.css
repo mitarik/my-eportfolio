@@ -739,3 +739,33 @@ footer {
     transition: none;
   }
 }
+
+/* CAREER SECTION ALIGNMENT */
+
+#career > p:not(.section-label) {
+  max-width: 850px;
+  margin: 0 auto 25px;
+  padding: 0 20px;
+  text-align: center;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+#career .card {
+  max-width: 920px;
+  margin: 24px auto;
+  box-sizing: border-box;
+}
+
+/* RESPONSIVE CAREER CARDS */
+
+@media (max-width: 768px) {
+  #career .card {
+    width: 92%;
+    padding: 22px;
+  }
+
+  #career > p:not(.section-label) {
+    padding: 0 18px;
+  }
+}
