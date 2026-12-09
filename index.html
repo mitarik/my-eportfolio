@@ -565,6 +565,20 @@
   </div>
 </section>
 
+
+<!-- EVIDENCE POPUP -->
+<div id="evidenceModal" class="evidence-modal">
+  <div class="evidence-modal-content">
+    <button class="close-evidence" onclick="closeEvidence()">×</button>
+    <h2 id="evidenceTitle">My Evidence ♡</h2>
+
+    <div id="evidenceContent">
+      <p>Evidence will be added soon. ♡</p>
+    </div>
+  </div>
+</div>
+
+
 <!-- CONTACT -->
 <section id="contact">
   <p class="section-label">♡ LET'S CONNECT ♡</p>
@@ -603,6 +617,45 @@
 
   <p class="copyright">© 2026 Yasmin | Made with ♡</p>
 </footer>
+
+  
+function openEvidence(type) {
+  const modal = document.getElementById("evidenceModal");
+  const title = document.getElementById("evidenceTitle");
+  const content = document.getElementById("evidenceContent");
+
+  const evidence = {
+    business: {
+      title: "Online Business Evidence ♡",
+      message: "Business photos and Instagram screenshots will be added here."
+    },
+    codex: {
+      title: "CODEX UniSZA Evidence ♡",
+      message: "Programme photos and activity evidence will be added here."
+    },
+    school: {
+      title: "School Programme Evidence ♡",
+      message: "Photos from Sekolah Agama Nurul Ittifaq will be added here."
+    }
+  };
+
+  title.textContent = evidence[type].title;
+  content.innerHTML = `<p>${evidence[type].message}</p>`;
+
+  modal.style.display = "flex";
+}
+
+function closeEvidence() {
+  document.getElementById("evidenceModal").style.display = "none";
+}
+
+window.addEventListener("click", function(event) {
+  const modal = document.getElementById("evidenceModal");
+
+  if (event.target === modal) {
+    closeEvidence();
+  }
+});
 
 </body>
 </html>
