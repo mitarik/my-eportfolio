@@ -683,5 +683,42 @@ revealElements.forEach(element => {
   revealObserver.observe(element);
 });
 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const elements = document.querySelectorAll(
+    ".card, .hero-content, .hero-image"
+  );
+
+  elements.forEach(function (element, index) {
+    element.classList.add("reveal");
+
+    element.style.transitionDelay = (index % 4) * 0.12 + "s";
+  });
+
+  const observer = new IntersectionObserver(function (entries) {
+
+    entries.forEach(function (entry) {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.1
+  });
+
+  elements.forEach(function (element) {
+    observer.observe(element);
+  });
+
+});
+</script>
+   
+
 </body>
 </html>
