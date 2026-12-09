@@ -655,3 +655,65 @@ footer {
     margin-top: 30px;
     font-size: 13px;
 }
+
+/* EVIDENCE BUTTON */
+.evidence-btn {
+  background: #e8a9c7;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.evidence-btn:hover {
+  background: #d88caf;
+  transform: translateY(-2px);
+}
+
+/* EVIDENCE POPUP */
+.evidence-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(60, 35, 50, 0.55);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.evidence-modal-content {
+  background: #fff8fc;
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.evidence-modal-content h2 {
+  color: #bd789a;
+  margin-bottom: 20px;
+}
+
+.evidence-modal-content p {
+  color: #765c6b;
+  line-height: 1.7;
+}
+
+.close-evidence {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: #bd789a;
+  font-size: 28px;
+  cursor: pointer;
+}
