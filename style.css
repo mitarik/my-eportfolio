@@ -236,3 +236,422 @@ footer {
         font-size: 42px;
     }
 }
+
+
+/* =====================================
+   PINK COQUETTE HOME PAGE
+===================================== */
+
+body {
+    background: #fff9fa;
+    color: #49343d;
+}
+
+/* Navigation */
+header {
+    background: #f3a4c2;
+    margin: 18px 3% 0;
+    padding: 17px 6%;
+    border-radius: 25px 25px 12px 12px;
+    box-shadow: 0 5px 15px rgba(190, 100, 140, 0.12);
+}
+
+.logo {
+    color: #60394c;
+    font-family: Georgia, serif;
+}
+
+nav ul li a {
+    color: #60394c;
+    font-family: Georgia, serif;
+}
+
+/* Hero Layout */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    min-height: 600px;
+    margin: 0 3% 30px;
+    padding: 65px 8%;
+    border-radius: 0 0 25px 25px;
+    overflow: hidden;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #fff7f8 0px,
+            #fff7f8 12px,
+            #fce8ef 12px,
+            #fce8ef 19px
+        );
+}
+
+/* Main Cream Background */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 7%;
+    background: #fff0f0;
+    z-index: 0;
+    border-radius: 12px;
+}
+
+/* Decorative bow */
+.hero::after {
+    content: "୨୧";
+    position: absolute;
+    top: 18px;
+    right: 10%;
+    color: #d98ba8;
+    font-size: 30px;
+    z-index: 1;
+}
+
+/* Keep content above background */
+.hero-content,
+.hero-image {
+    position: relative;
+    z-index: 2;
+}
+
+/* Profile Image */
+.hero-image {
+    flex: 0 0 42%;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 340px;
+    height: 360px;
+    object-fit: cover;
+    border: 10px solid white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(90, 50, 65, 0.2);
+}
+
+/* Introduction */
+.hero-content {
+    flex: 1;
+}
+
+.welcome-text {
+    font-family: cursive;
+    font-size: 29px;
+    font-weight: bold;
+    color: #50303f;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    line-height: 1.3;
+    color: #8d3764;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    display: inline;
+    background: #f8d3e2;
+    padding: 3px 8px;
+}
+
+.hero-content h2 {
+    font-family: Georgia, serif;
+    color: #60394c;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.hero-description {
+    color: #654d56;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 500px;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    background: #e78bb2;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #c76d96;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d775a0;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: white;
+    color: #a54f78;
+    border: 1px solid #e8a4bf;
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+.little-note {
+    color: #bd7895;
+    font-family: cursive;
+    margin-top: 25px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 8%;
+        gap: 30px;
+    }
+
+    .hero-image {
+        flex: auto;
+        width: 100%;
+    }
+
+    .hero-image img {
+        max-width: 270px;
+        height: 290px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+}
+
+/* =====================================
+   COQUETTE STYLE - OTHER SECTIONS
+===================================== */
+
+/* Section Labels */
+.section-label {
+    text-align: center;
+    color: #c77d9d;
+    font-family: cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* Section Headings */
+section:not(.hero) h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: #a44e75;
+    margin-bottom: 35px;
+}
+
+/* Section Background */
+#about, #projects {
+    background: #fff9fa;
+}
+
+#education, #skills, #achievements, #experience {
+    background: #fff0f3;
+}
+
+/* Cards */
+.card {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #f3d2df;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(190, 100, 140, 0.08);
+    position: relative;
+}
+
+.card::after {
+    content: "୨୧";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: #e8a7c0;
+    font-size: 20px;
+}
+
+.card h3 {
+    font-family: Georgia, serif;
+    color: #a44e75;
+    font-size: 21px;
+}
+
+.card-date {
+    color: #c77d9d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.highlight-text {
+    color: #b75c83;
+    font-weight: 600;
+}
+
+/* About Card */
+.about-card p {
+    line-height: 2;
+    text-align: center;
+}
+
+/* Skills */
+.skill-heading {
+    text-align: center;
+    color: #805268;
+    font-family: Georgia, serif;
+    margin: 35px 0 20px;
+}
+
+.skills-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.skills-container span {
+    background: #fffafd;
+    color: #a44e75;
+    border: 1px solid #edc0d2;
+    border-radius: 30px;
+    padding: 12px 23px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.skills-container span:hover {
+    background: #e8a1bc;
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* Project Cards */
+#projects .card {
+    transition: 0.3s ease;
+}
+
+#projects .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(190, 100, 140, 0.16);
+}
+
+/* Contact */
+#contact {
+    background: #fff0f3;
+}
+
+#contact .card {
+    background: white;
+}
+
+/* Footer */
+footer {
+    background: #f3a4c2;
+    color: #60394c;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    section:not(.hero) h2 {
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    .skills-container {
+        gap: 10px;
+    }
+}
+
+/* =====================================
+   PINK COQUETTE FOOTER
+===================================== */
+
+.portfolio-footer {
+    background: linear-gradient(
+        135deg,
+        #f5b4cb,
+        #fce4ec
+    );
+
+    color: #60394c;
+    text-align: center;
+    padding: 55px 20px 25px;
+    border-radius: 30px 30px 0 0;
+    margin-top: 50px;
+}
+
+.portfolio-footer h2 {
+    font-family: Georgia, serif;
+    color: #8d3764;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.portfolio-footer p {
+    line-height: 1.8;
+}
+
+.footer-links,
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.portfolio-footer a {
+    color: #75435b;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.portfolio-footer a:hover {
+    color: #b34e7c;
+    transform: translateY(-3px);
+}
+
+.portfolio-footer .copyright {
+    border-top: 1px solid #e9a8c0;
+    padding-top: 20px;
+    margin-top: 30px;
+    font-size: 13px;
+}
