@@ -896,3 +896,71 @@ footer {
   }
 }
 
+
+/* SKILLS SECTION - TWO COLUMNS */
+
+#skills .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1100px;
+  margin: 25px auto;
+  align-items: stretch;
+}
+
+#skills .skills-grid .card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+#skills .skills-grid h3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* SKILL TAGS */
+
+#skills .skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* COMPETENCY GAP CARD */
+
+#skills .competency-card {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* TABLE RESPONSIVE */
+
+#skills .table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#skills .career-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  #skills .skills-grid {
+    grid-template-columns: 1fr;
+    width: 92%;
+  }
+
+  #skills .competency-card {
+    width: 92%;
+  }
+}
+
