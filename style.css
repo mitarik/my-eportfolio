@@ -718,38 +718,24 @@ footer {
   cursor: pointer;
 }
 
-/* SCROLL REVEAL ANIMATION */
+
+/* SCROLL ANIMATION */
 
 .reveal {
   opacity: 0;
-  transform: translateY(35px);
+  transform: translateY(40px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.reveal.active {
+.reveal.show {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Slight delay for each card */
-.reveal:nth-child(2) {
-  transition-delay: 0.1s;
-}
-
-.reveal:nth-child(3) {
-  transition-delay: 0.2s;
-}
-
-.reveal:nth-child(4) {
-  transition-delay: 0.3s;
-}
-
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.active {
-    transition: none;
-    transform: none;
+  .reveal {
     opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
