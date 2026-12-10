@@ -982,3 +982,12 @@ footer {
     box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25) !important;
     border-color: #e8a1bc !important;
 }
+
+/* FORCE CARD HOVER ANIMATION */
+.card.reveal.show:hover,
+.card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25) !important;
+    border-color: #e8a1bc !important;
+    transition: all 0.4s ease-in-out !important;
+}
