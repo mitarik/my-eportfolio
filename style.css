@@ -309,6 +309,7 @@ section:not(.hero) h2 {
     background: #fff0f3;
 }
 
+
 /* =====================================
    6. GENERAL CARDS
 ===================================== */
@@ -322,6 +323,17 @@ section:not(.hero) h2 {
     border: 1px solid #f3d2df;
     border-radius: 18px;
     box-shadow: 0 5px 15px rgba(190, 100, 140, 0.08);
+
+    /* Hover animation */
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(190, 100, 140, 0.18);
+    border-color: #e8a1bc;
 }
 
 .card::after {
@@ -362,6 +374,14 @@ section:not(.hero) h2 {
     line-height: 2;
     text-align: center;
 }
+
+/* Disable hover movement on touch devices */
+@media (hover: none) {
+    .card:hover {
+        transform: none;
+    }
+}
+
 
 
 /* =====================================
