@@ -1032,3 +1032,34 @@ footer {
     width: 100%;
   }
 }
+
+/* EXPERIENCE & PROJECTS HEADINGS */
+
+.content-heading {
+  text-align: center;
+  margin: 55px auto 25px;
+  padding: 0 15px;
+}
+
+.content-heading .section-label {
+  margin-bottom: 10px;
+}
+
+.content-heading h2 {
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+/* RESPONSIVE HEADINGS */
+
+@media (max-width: 600px) {
+  .content-heading {
+    margin-top: 40px;
+  }
+
+  .content-heading h2 {
+    font-size: 28px;
+  }
+}
+
