@@ -867,6 +867,13 @@ footer {
         grid-column: auto;
         width: 100%;
     }
+   
+    /* Career Development */
+
+    #plan .plan-grid {
+        grid-template-columns: 1fr;
+        width: 92%;
+    }
 
 }
 
