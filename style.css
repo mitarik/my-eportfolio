@@ -263,22 +263,7 @@ section:not(.hero) h2 {
 
 /* Experience and Projects headings */
 
-.content-heading {
-    display: block;
-    width: 100%;
-    max-width: 1100px;
-    margin: 55px auto 25px;
-    padding: 0 15px;
-    text-align: center;
-}
-
-.content-heading .section-label {
-    display: block;
-    margin: 0 auto 10px;
-    text-align: center;
-}
-
-section:not(.hero) .content-heading h2 {
+#experience > h2 {
     display: block;
     width: 100%;
     text-align: center;
@@ -287,6 +272,12 @@ section:not(.hero) .content-heading h2 {
     color: #a44e75;
     font-weight: normal;
     margin: 0 auto 35px;
+}
+
+#experience > .section-label {
+    display: block;
+    text-align: center;
+    margin: 55px auto 10px;
 }
 
 /* Section introduction */
