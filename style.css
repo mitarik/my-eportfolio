@@ -887,3 +887,58 @@ footer {
     }
 
 }
+
+
+/* CAREER DEVELOPMENT PLAN */
+
+#plan .plan-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 22px;
+    width: 92%;
+    max-width: 1100px;
+    margin: 25px auto;
+    align-items: stretch;
+}
+
+#plan .plan-grid .card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+#plan .plan-grid h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#plan .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#plan .career-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#plan .plan-grid ul {
+    padding-left: 22px;
+    line-height: 1.9;
+}
+
+#plan .highlight-text {
+    text-align: center;
+    margin: 30px auto;
+    max-width: 850px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    #plan .plan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
