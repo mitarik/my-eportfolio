@@ -971,3 +971,14 @@ footer {
     max-width: 850px;
     padding: 0 15px;
 }
+/* CARD HOVER ANIMATION */
+.card {
+    transition: all 0.4s ease-in-out !important;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25) !important;
+    border-color: #e8a1bc !important;
+}
