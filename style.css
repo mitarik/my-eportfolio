@@ -304,10 +304,10 @@ section:not(.hero) h2 {
 #achievements,
 #experience,
 #career,
-#contact {
+#contact,
+#plan {
     background: #fff0f3;
 }
-
 
 /* =====================================
    6. GENERAL CARDS
@@ -889,7 +889,9 @@ footer {
 }
 
 
-/* CAREER DEVELOPMENT PLAN */
+/* =====================================
+   16. CAREER DEVELOPMENT PLAN
+===================================== */
 
 #plan .plan-grid {
     display: grid;
@@ -897,16 +899,16 @@ footer {
     gap: 22px;
     width: 92%;
     max-width: 1100px;
-    margin: 25px auto;
-    align-items: stretch;
+    margin: 25px auto 35px;
+    align-items: start;
 }
 
-#plan .plan-grid .card {
+#plan .plan-grid > .card {
     width: 100%;
     max-width: none;
     margin: 0;
     padding: 25px;
-    box-sizing: border-box;
+    min-width: 0;
 }
 
 #plan .plan-grid h3 {
@@ -924,21 +926,21 @@ footer {
     border-collapse: collapse;
 }
 
+#plan .career-table th,
+#plan .career-table td {
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
 #plan .plan-grid ul {
     padding-left: 22px;
     line-height: 1.9;
 }
 
-#plan .highlight-text {
+#plan > .highlight-text {
     text-align: center;
     margin: 30px auto;
     max-width: 850px;
+    padding: 0 15px;
 }
-
-/* Responsive layout */
-@media (max-width: 768px) {
-    #plan .plan-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
