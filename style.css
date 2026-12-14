@@ -678,12 +678,12 @@ section:not(.hero) h2 {
 
 
 /* =====================================
-   13. SCROLL ANIMATION
+   13. SCROLL REVEAL ANIMATION
 ===================================== */
 
 .reveal {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(35px);
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
@@ -691,6 +691,30 @@ section:not(.hero) h2 {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* CARD HOVER ANIMATION */
+
+.card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease !important;
+}
+
+.card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25) !important;
+    border-color: #e8a1bc !important;
+}
+
+/* Mobile devices */
+
+@media (hover: none) {
+    .card:hover {
+        transform: none !important;
+    }
+}
+
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
     .reveal {
@@ -972,22 +996,3 @@ footer {
     padding: 0 15px;
 }
 /* CARD HOVER ANIMATION */
-.card {
-    transition: all 0.4s ease-in-out !important;
-    cursor: pointer;
-}
-
-.card:hover {
-    transform: translateY(-10px) !important;
-    box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25) !important;
-    border-color: #e8a1bc !important;
-}
-
-/* FORCE CARD HOVER ANIMATION */
-.card.reveal.show:hover,
-.card:hover {
-    transform: translateY(-10px) !important;
-    box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25) !important;
-    border-color: #e8a1bc !important;
-    transition: all 0.4s ease-in-out !important;
-}
