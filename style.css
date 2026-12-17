@@ -1,4 +1,3 @@
-
 /* =====================================
    1. GENERAL SETTINGS
 ===================================== */
@@ -149,13 +148,6 @@ nav ul li a:hover {
     margin-bottom: 15px;
 }
 
-.intro-tag {
-    color: #c77d9d;
-    letter-spacing: 3px;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
 .hero-description {
     color: #654d56;
     font-size: 15px;
@@ -224,20 +216,6 @@ nav ul li a:hover {
     margin-top: 25px;
 }
 
-.social-links {
-    display: flex;
-    gap: 25px;
-    margin-top: 30px;
-}
-
-.social-links a {
-    color: #75435b;
-    text-decoration: none;
-}
-
-.social-links a:hover {
-    color: #b34e7c;
-}
 
 
 /* =====================================
@@ -294,17 +272,9 @@ section:not(.hero) h2 {
    5. SECTION BACKGROUNDS
 ===================================== */
 
-#about,
-#projects {
-    background: #fff9fa;
-}
-
-#education,
 #skills,
-#achievements,
 #experience,
 #career,
-#contact,
 #plan {
     background: #fff0f3;
 }
@@ -323,17 +293,6 @@ section:not(.hero) h2 {
     border: 1px solid #f3d2df;
     border-radius: 18px;
     box-shadow: 0 5px 15px rgba(190, 100, 140, 0.08);
-
-    /* Hover animation */
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px rgba(190, 100, 140, 0.18);
-    border-color: #e8a1bc;
 }
 
 .card::after {
@@ -373,13 +332,6 @@ section:not(.hero) h2 {
 .about-card p {
     line-height: 2;
     text-align: center;
-}
-
-/* Disable hover movement on touch devices */
-@media (hover: none) {
-    .card:hover {
-        transform: none;
-    }
 }
 
 
@@ -534,9 +486,22 @@ section:not(.hero) h2 {
     overflow-x: auto;
 }
 
-#skills .career-table {
+.career-table {
     width: 100%;
     border-collapse: collapse;
+}
+
+.career-table th,
+.career-table td {
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #f3d2df;
+}
+
+.career-table th {
+    color: #a44e75;
+    font-family: Georgia, serif;
 }
 
 
@@ -596,14 +561,6 @@ section:not(.hero) h2 {
     line-height: 1.6;
 }
 
-#projects .card {
-    transition: 0.3s ease;
-}
-
-#projects .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(190, 100, 140, 0.16);
-}
 
 
 /* =====================================
@@ -678,7 +635,7 @@ section:not(.hero) h2 {
 
 
 /* =====================================
-   13. SCROLL REVEAL ANIMATION
+   13. SCROLL REVEAL & CARD HOVER
 ===================================== */
 
 .reveal {
@@ -692,32 +649,34 @@ section:not(.hero) h2 {
     transform: translateY(0);
 }
 
-/* CARD HOVER ANIMATION */
-
-.card {
-    transition: transform 0.4s ease,
+/* Cards: fade in AND keep a quick hover */
+.card,
+.card.reveal {
+    transition: opacity 0.8s ease,
+                transform 0.4s ease,
                 box-shadow 0.4s ease,
-                border-color 0.4s ease !important;
+                border-color 0.4s ease;
 }
 
-.card:hover {
-    transform: translateY(-10px) !important;
-    box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25) !important;
-    border-color: #e8a1bc !important;
+.card:hover,
+.card.reveal.show:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(190, 100, 140, 0.25);
+    border-color: #e8a1bc;
 }
 
-/* Mobile devices */
-
+/* Touch devices: no hover lift */
 @media (hover: none) {
-    .card:hover {
-        transform: none !important;
+    .card:hover,
+    .card.reveal.show:hover {
+        transform: none;
     }
 }
 
 /* Reduced motion */
-
 @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    .reveal,
+    .card.reveal {
         opacity: 1;
         transform: none;
         transition: none;
@@ -756,8 +715,7 @@ footer {
     line-height: 1.8;
 }
 
-.footer-links,
-.footer-socials {
+.footer-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -839,8 +797,7 @@ footer {
         font-size: 34px;
     }
 
-    .hero-buttons,
-    .social-links {
+    .hero-buttons {
         justify-content: center;
     }
 
@@ -851,14 +808,6 @@ footer {
     /* Section headings */
 
     section:not(.hero) h2 {
-        font-size: 29px;
-    }
-
-    .content-heading {
-        margin-top: 40px;
-    }
-
-    section:not(.hero) .content-heading h2 {
         font-size: 29px;
     }
 
@@ -929,14 +878,6 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .content-heading {
-        margin-top: 40px;
-    }
-
-    section:not(.hero) .content-heading h2 {
-        font-size: 28px;
-    }
-
 }
 
 
@@ -972,18 +913,6 @@ footer {
     overflow-x: auto;
 }
 
-#plan .career-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-#plan .career-table th,
-#plan .career-table td {
-    padding: 12px;
-    text-align: left;
-    vertical-align: top;
-}
-
 #plan .plan-grid ul {
     padding-left: 22px;
     line-height: 1.9;
@@ -995,10 +924,8 @@ footer {
     max-width: 850px;
     padding: 0 15px;
 }
-/* CARD HOVER ANIMATION */
-
 /* =====================================
-   EVIDENCE SECTION
+   17. EVIDENCE SECTION
 ===================================== */
 
 #evidence {
@@ -1032,6 +959,7 @@ footer {
 
 #evidence .evidence-grid .card p {
     line-height: 1.7;
+    margin-bottom: 18px;
 }
 
 #evidence .evidence-grid .evidence-btn {
