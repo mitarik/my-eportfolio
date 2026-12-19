@@ -936,6 +936,9 @@ tbody tr:hover { background: rgba(255, 255, 255, .03); }
 .modal-box {
   position: relative;
   width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
   padding: 40px 34px 34px;
   border: 1px solid #333;
   border-radius: 20px;
@@ -954,6 +957,107 @@ tbody tr:hover { background: rgba(255, 255, 255, .03); }
   font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--muted);
 }
 .modal-close:hover { color: var(--fg); }
+
+/* Popups with pictures get more room */
+.modal-box.has-images { width: min(900px, 100%); }
+
+/* Image viewer: swipe on phones, arrows / keys on computers */
+.viewer { position: relative; margin: 6px 0 14px; }
+.viewer[hidden] { display: none; }
+
+.viewer-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 14px;
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+}
+
+.viewer-track::-webkit-scrollbar { display: none; }
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.slide img {
+  width: 100%;
+  max-height: 58vh;
+  max-height: 58svh;
+  object-fit: contain;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+}
+
+.slide img.is-loaded { opacity: 1; }
+
+.viewer-btn {
+  position: absolute;
+  top: 50%;
+  width: 42px; height: 42px;
+  margin-top: -21px;
+  border-radius: 50%;
+  border: 1px solid #3a3a3a;
+  background: rgba(14, 14, 14, .85);
+  backdrop-filter: blur(6px);
+  font-size: 18px;
+  display: grid; place-items: center;
+  transition: background .3s, color .3s, opacity .3s;
+}
+
+.viewer-btn:hover { background: var(--fg); color: var(--bg); }
+.viewer-btn:disabled { opacity: 0; pointer-events: none; }
+.viewer-prev { left: 12px; }
+.viewer-next { right: 12px; }
+.viewer.is-single .viewer-btn,
+.viewer.is-single + .viewer-meta .viewer-dots { display: none; }
+
+.viewer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+
+.viewer-meta[hidden] { display: none; }
+.viewer-meta .modal-caption { color: var(--muted); font-size: 14px; }
+.viewer-meta .modal-caption b { color: var(--fg); font-weight: 500; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; margin-right: 10px; }
+
+.viewer-dots { display: flex; gap: 6px; }
+.viewer-dots button { width: 18px; height: 3px; border-radius: 2px; background: #333; transition: background .3s, width .3s; }
+.viewer-dots button.is-on { background: var(--fg); width: 28px; }
+
+.modal-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; }
+.modal-links[hidden] { display: none; }
+
+.modal-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--fg);
+  border-bottom: 1px solid #444;
+  padding-bottom: 3px;
+  transition: color .3s, border-color .3s;
+}
+
+.modal-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 600px) {
+  .modal { padding: 10px; }
+  .modal-box { padding: 34px 18px 22px; }
+  .modal-box h3 { font-size: 24px; padding-right: 50px; }
+  .viewer-btn { width: 36px; height: 36px; margin-top: -18px; }
+  .viewer-meta { flex-direction: column; align-items: flex-start; }
+}
 
 /* =========================================================
    15. REFLECTION
@@ -1612,12 +1716,24 @@ tbody tr:hover { background: rgba(255, 255, 255, .03); }
 
 
 <!-- Evidence popup -->
-<div class="modal" id="evidenceModal" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+<div class="modal" id="evidenceModal" role="dialog" aria-modal="true" aria-labelledby="evTitle" data-lenis-prevent>
   <div class="modal-box">
     <button class="modal-close" aria-label="Close">Close ×</button>
     <span class="mono" id="evCat">Evidence</span>
     <h3 id="evTitle">My evidence</h3>
+
+    <div class="viewer" hidden>
+      <div class="viewer-track" tabindex="0" aria-label="Evidence images"></div>
+      <button class="viewer-btn viewer-prev" aria-label="Previous image">←</button>
+      <button class="viewer-btn viewer-next" aria-label="Next image">→</button>
+    </div>
+    <div class="viewer-meta" hidden>
+      <span class="modal-caption"><b class="viewer-count">1 / 1</b><span class="viewer-caption"></span></span>
+      <div class="viewer-dots"></div>
+    </div>
+
     <p id="evText">Evidence will be added soon.</p>
+    <div class="modal-links" hidden></div>
   </div>
 </div>
 
@@ -1896,17 +2012,127 @@ document.addEventListener("DOMContentLoaded", function () {
   /* -------------------------------------------------------
      8. EVIDENCE POPUP
   ------------------------------------------------------- */
+  /*
+     HOW TO ADD EVIDENCE
+     1. Put the picture in the images/evidence/ folder.
+     2. Add it to "images" below: { src, alt, caption }.
+     3. "links" are optional buttons, e.g. a verification page.
+  */
   const evidence = {
-    google:   { cat: "Certification",        title: "Google AI Essentials Certificate", text: "Your Google AI Essentials certificate will be added here." },
-    dean:     { cat: "Academic achievement", title: "Dean's List Evidence",             text: "Your Semester 3 and Semester 4 certificates will be added here." },
-    codex:    { cat: "University activities", title: "CODEX UniSZA Evidence",           text: "Your programme photos will be added here." },
-    business: { cat: "Personal experience",  title: "Online Business Evidence",         text: "Your business photos and Instagram screenshots will be added here." },
-    school:   { cat: "Community programme",  title: "School Programme Evidence",        text: "Your programme photos will be added here." },
-    projects: { cat: "Academic work",        title: "Academic Project Evidence",        text: "Your project screenshots will be added here." }
+    google: {
+      cat: "Certification",
+      title: "Google AI Essentials Certificate",
+      text: "Completed the five-course Google AI Essentials specialization on Coursera in November 2026, covering AI tools, prompting, responsible AI use and productivity.",
+      images: [
+        { src: "images/evidence/google-ai-essentials.jpg", alt: "Google AI Essentials specialization certificate from Coursera, awarded to Tengku Yasmin on 17 November 2026", caption: "Specialization certificate · 5 courses" }
+      ],
+      links: [
+        { href: "https://coursera.org/verify/specialization/B76XSVHI2HF3", label: "Verify on Coursera ↗" }
+      ]
+    },
+    dean:     { cat: "Academic achievement",  title: "Dean's List Evidence",   text: "Your Semester 3 and Semester 4 certificates will be added here.", images: [] },
+    codex:    { cat: "University activities", title: "CODEX UniSZA Evidence",  text: "Your programme photos will be added here.", images: [] },
+    business: { cat: "Personal experience",   title: "Online Business Evidence", text: "Your business photos and Instagram screenshots will be added here.", images: [] },
+    school:   { cat: "Community programme",   title: "School Programme Evidence", text: "Your programme photos will be added here.", images: [] },
+    projects: { cat: "Academic work",         title: "Academic Project Evidence", text: "Your project screenshots will be added here.", images: [] }
   };
 
   const modal = document.getElementById("evidenceModal");
+  const modalBox = modal.querySelector(".modal-box");
+  const viewer = modal.querySelector(".viewer");
+  const track = modal.querySelector(".viewer-track");
+  const prevBtn = modal.querySelector(".viewer-prev");
+  const nextBtn = modal.querySelector(".viewer-next");
+  const meta = modal.querySelector(".viewer-meta");
+  const countEl = modal.querySelector(".viewer-count");
+  const captionEl = modal.querySelector(".viewer-caption");
+  const dotsEl = modal.querySelector(".viewer-dots");
+  const linksEl = modal.querySelector(".modal-links");
   let lastFocus = null;
+  let current = { images: [], index: 0 };
+
+  function buildViewer(images) {
+    track.innerHTML = "";
+    dotsEl.innerHTML = "";
+    current = { images: images, index: 0 };
+
+    const has = images.length > 0;
+    viewer.hidden = !has;
+    meta.hidden = !has;
+    modalBox.classList.toggle("has-images", has);
+    viewer.classList.toggle("is-single", images.length === 1);
+    if (!has) return;
+
+    images.forEach(function (img, i) {
+      const fig = document.createElement("figure");
+      fig.className = "slide";
+      const el = document.createElement("img");
+      el.alt = img.alt || "";
+      el.decoding = "async";
+      el.addEventListener("load", function () { el.classList.add("is-loaded"); });
+      el.src = img.src;                     // only loads when the popup opens
+
+      // Tap / click the picture to open it full size in a new tab
+      const link = document.createElement("a");
+      link.href = img.src;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", "Open image " + (i + 1) + " full size");
+      link.appendChild(el);
+      fig.appendChild(link);
+      track.appendChild(fig);
+
+      const dot = document.createElement("button");
+      dot.setAttribute("aria-label", "Show image " + (i + 1));
+      dot.addEventListener("click", function () { goTo(i); });
+      dotsEl.appendChild(dot);
+    });
+
+    track.scrollLeft = 0;
+    showIndex(0);
+  }
+
+  function showIndex(i) {
+    current.index = i;
+    const img = current.images[i];
+    countEl.textContent = (i + 1) + " / " + current.images.length;
+    captionEl.textContent = img.caption || "";
+    Array.from(dotsEl.children).forEach(function (d, n) { d.classList.toggle("is-on", n === i); });
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === current.images.length - 1;
+  }
+
+  function goTo(i) {
+    i = clamp(i, 0, current.images.length - 1);
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  // Swiping / scrolling the track updates the counter
+  let trackTick = null;
+  track.addEventListener("scroll", function () {
+    if (trackTick) return;
+    trackTick = requestAnimationFrame(function () {
+      trackTick = null;
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== current.index && current.images[i]) showIndex(i);
+    });
+  }, { passive: true });
+
+  prevBtn.addEventListener("click", function () { goTo(current.index - 1); });
+  nextBtn.addEventListener("click", function () { goTo(current.index + 1); });
+
+  function buildLinks(links) {
+    linksEl.innerHTML = "";
+    linksEl.hidden = !links || !links.length;
+    (links || []).forEach(function (l) {
+      const a = document.createElement("a");
+      a.href = l.href;
+      a.textContent = l.label;
+      a.target = "_blank";
+      a.rel = "noopener";
+      linksEl.appendChild(a);
+    });
+  }
 
   function openEvidence(key) {
     const item = evidence[key];
@@ -1914,9 +2140,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("evCat").textContent = item.cat;
     document.getElementById("evTitle").textContent = item.title;
     document.getElementById("evText").textContent = item.text;
+    buildViewer(item.images || []);
+    buildLinks(item.links);
+    modalBox.scrollTop = 0;
     lastFocus = document.activeElement;
     modal.classList.add("is-open");
     if (lenis) lenis.stop();
+    document.body.style.overflow = "hidden";
     modal.querySelector(".modal-close").focus();
   }
 
@@ -1924,6 +2154,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!modal.classList.contains("is-open")) return;
     modal.classList.remove("is-open");
     if (lenis) lenis.start();
+    document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
@@ -1935,6 +2166,10 @@ document.addEventListener("DOMContentLoaded", function () {
   modal.addEventListener("click", function (e) { if (e.target === modal) closeEvidence(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { closeEvidence(); closeNav(); }
+    if (modal.classList.contains("is-open") && current.images.length > 1) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(current.index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current.index - 1); }
+    }
   });
 
 
